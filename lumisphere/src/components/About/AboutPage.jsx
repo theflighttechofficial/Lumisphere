@@ -349,7 +349,10 @@ export default function AboutPage() {
 
                         <footer className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-zinc-500">
                             <span>© {new Date().getFullYear()} {profile.name} · Built with React, Three.js & a lot of light.</span>
-                            <button onClick={signOut} className="hover:text-amber-300">Turn the lamp off ↩</button>
+                            <span className="flex items-center gap-4">
+                                <a href="/varun-vaibhav" className="hover:text-amber-300">Text-only profile</a>
+                                <button onClick={signOut} className="hover:text-amber-300">Turn the lamp off ↩</button>
+                            </span>
                         </footer>
                     </div>
                 </motion.main>

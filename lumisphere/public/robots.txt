@@ -1,0 +1,5 @@
+# https://lumisphere-nine.vercel.app
+User-agent: *
+Allow: /
+
+Sitemap: https://lumisphere-nine.vercel.app/sitemap.xml

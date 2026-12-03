@@ -72,6 +72,24 @@ I work end to end — data pipelines and models, then the product people actuall
 
 const intents = [
     {
+        id: "brand",
+        test: (q) => /(flight ?tech|your brand|products site|your company|microsoft store publisher)/.test(q),
+        answer: () => {
+            const labs = socials.find((s) => s.id === "labs");
+            const brand = leadership.find((l) => l.title === profile.brand);
+            return {
+                text: `${profile.brand} is my own product brand — the name comes from being an avgeek. ${brand ? brand.detail : ""}
+
+• Products site: ${labs.url.replace("https://", "")}
+• Blog: ${socials.find((s) => s.id === "hashnode").url.replace("https://", "")}
+
+ResumeForge AI is published on the Microsoft Store under it.`,
+                followUps: ["Tell me about ResumeForge", "What are you building now?"],
+                projects: ["resumeforge", "holdingpattern"],
+            };
+        },
+    },
+    {
         id: "greeting",
         test: (q) => /^(hi|hey|hello|yo|hola|vanakkam|namaste|sup)\b/.test(q) && q.length < 25,
         answer: () => ({
@@ -87,7 +105,7 @@ const intents = [
 
 • At L&T I took a 3–4 day manual process to about 15 minutes per run and cut its LLM cost from ~$22 to $2. It's still being used.
 • I led a six-person team to the Smart India Hackathon 2026 national round, and built sub-millisecond fraud scoring on an IBM mainframe for the IBM Z Datathon.
-• I cover the full path — data, models, backend, frontend — so I can take an idea all the way to something people use, like the live booking platform for my family's clinic.
+• I cover the full path — data, models, backend, frontend — so I can take an idea all the way to something people use: the live booking platform for my family's clinic, ResumeForge AI on the Microsoft Store, and HoldingPattern, a live analytics site for Chennai airspace.
 • I measure things. My RAG projects come with evaluation suites, and my research is literally about making models admit when they don't know.
 
 I'm ${profile.availability.toLowerCase()}.`,
@@ -140,7 +158,7 @@ So I run both and merge them with Reciprocal Rank Fusion: each passage gets 1/(6
 
 Tap any of these to see the details:`,
             followUps: ["Show me everything you've built", "What are you building now?"],
-            projects: ["lnt-rag", "trustpulse", "navik", "documind", "paws-care"],
+            projects: ["lnt-rag", "trustpulse", "navik", "holdingpattern", "documind", "paws-care"],
         }),
     },
     {
@@ -201,7 +219,7 @@ I pick boring, reliable tools when I can and fancy ones only when they earn it.`
         id: "hackathons",
         test: (q) => /(hackathon|sih|smart india|competition|kaggle|award|achievement|won|orchestrate|datathon)/.test(q),
         answer: () => ({
-            text: `2026 was hackathon season for me:\n\n${achievements.map((a) => `• ${a.title} — ${a.detail}`).join("\n")}`,
+            text: `Hackathons, competitions and presentations — 2026 was hackathon season for me:\n\n${achievements.map((a) => `• ${a.title} — ${a.detail}`).join("\n")}`,
             followUps: ["Tell me about NAVIK", "Tell me about TrustPulse"],
             projects: ["navik", "trustpulse", "messagemind"],
             section: "achievements",
@@ -280,14 +298,31 @@ I'm ${profile.availability.toLowerCase()}, based in ${profile.location} (${profi
     },
 ];
 
+// Other ways people ask about a project.
+const aliases = {
+    holdingpattern: ["airspace", "ads-b", "adsb", "aviation data", "chennai airport", "flight tracking", "flight tracker"],
+    brahmilens: ["brahmi", "inscription", "kalmozhi"],
+    winisland: ["dynamic island"],
+    resumeforge: ["microsoft store", "ats "],
+    anchora: ["anchorpoint"],
+    "road-ai": ["vidmarg", "road damage", "pothole"],
+    "trust-tab": ["tableabstain", "table abstain"],
+};
+
+const compact = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
 // Match a project by name/id words so "tell me about rigforge" or "what's cooked" works.
 const matchProject = (q) => {
     let best = null;
     let bestScore = 0;
+    const qc = compact(q);
     for (const p of projects) {
         let score = 0;
         const title = p.title.toLowerCase();
         if (q.includes(title)) score += 10;
+        const tc = compact(p.title.split("(")[0]);
+        if (tc.length > 5 && qc.includes(tc)) score += 10;
+        if ((aliases[p.id] || []).some((a) => q.includes(a))) score += 9;
         if (q.includes(p.id) || q.includes(p.id.replace(/-/g, " "))) score += 8;
         title.split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !["clinic", "explorer", "showcase", "simulator", "model", "survival"].includes(w)).forEach((w) => new RegExp(`\\b${w}\\b`).test(q) && (score += 4));
         if (score > bestScore) [best, bestScore] = [p, score];
@@ -307,6 +342,12 @@ const projectAnswer = (p) => {
     };
 };
 
+// Things I'm building that don't have a project card yet (RagaLens, CascadeGuard…).
+const matchNowBuilding = (q) => {
+    const qc = compact(q);
+    return nowBuilding.find((n) => !projects.some((p) => compact(p.title) === compact(n.title)) && qc.includes(compact(n.title.replace(/\s+AI$/i, "")))) || null;
+};
+
 export const starterQuestions = [
     "Tell me about yourself",
     "Why should we hire you?",
@@ -321,13 +362,22 @@ export function answer(question) {
     if (!q) return null;
 
     // Specific intents that should win over a project-name match
-    for (const id of ["greeting", "rag-explain", "hire"]) {
+    for (const id of ["greeting", "brand", "rag-explain", "hire"]) {
         const intent = intents.find((i) => i.id === id);
         if (intent.test(q)) return { id, ...intent.answer() };
     }
 
     const p = matchProject(q);
     if (p) return { id: `project:${p.id}`, ...projectAnswer(p) };
+
+    const n = matchNowBuilding(q);
+    if (n) {
+        return {
+            id: `now:${compact(n.title)}`,
+            text: `${n.title} is something I'm building right now: ${n.detail.charAt(0).toLowerCase() + n.detail.slice(1)} It doesn't have a project card yet — I'll add one when it ships.`,
+            followUps: ["What are you building now?", "What's your best project?"],
+        };
+    }
 
     for (const intent of intents) {
         if (intent.test(q)) return { id: intent.id, ...intent.answer() };

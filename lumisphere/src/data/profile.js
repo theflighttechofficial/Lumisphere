@@ -703,7 +703,7 @@ export const nowBuilding = [
     { title: "BrahmiLens", detail: "Training a stricter Tamil-Brahmi character classifier on real datasets." },
     { title: "Anchora", detail: "Finishing the last ~7% of the freelancer + startup SaaS." },
     { title: "RagaLens", detail: "Identifies the Carnatic raga of a film song and generates a track in the same raga." },
-    { title: "CascadeGuard AI", detail: "Tech Expo team project predicting chains of urban failures, with a what-if prevention simulator." },
+    { title: "CascadeGuard AI", detail: "Predicting chains of urban failures, with a what-if prevention simulator. A Tech Expo team project." },
     { title: "FocusBuddy", detail: "Windows companion that detects distracting apps and sites; remaking the 3D companions." },
 ];
 

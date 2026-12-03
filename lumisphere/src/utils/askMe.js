@@ -31,7 +31,9 @@ I rasterize each page, clean it up with adaptive thresholding (drawings have une
 
     trustpulse: `This was for the IBM Z Datathon. Instant-payment scams are hard to catch one transaction at a time — each transfer looks normal. The giveaway is how accounts behave together.
 
-So TrustPulse scores every payment as it arrives, using what it already knows about both accounts and their links, and returns APPROVE, VERIFY or REVIEW with a reason an analyst can read. We built and ran all of it on an IBM LinuxONE machine: the live engine does a payment in about 0.26 ms at the median and handles ~3,450 payments a second. I also benchmarked the Telum II on-chip AI accelerator against the CPU and encrypted the engine state with the hardware crypto unit, because "we ran it on a mainframe" should mean actually using the mainframe.`,
+So TrustPulse scores every payment as it arrives, using network features like fan-in/fan-out and pass-through ratios for both accounts, and returns APPROVE, VERIFY or REVIEW with a reason an analyst can read. Those network features are the whole story: PR-AUC 0.525 versus 0.064 with payment-only features, and it catches 79% of laundering at a 2.5% alert volume.
+
+I built it solo for our team, Project HailMary, and ran all of it on an IBM LinuxONE machine: the live engine does a payment in about 0.26 ms at the median and handles ~3,450 payments a second. I benchmarked the Telum II on-chip AI accelerator against the CPU, and the CPU was faster in all 36 configurations I tested, so that's what the design uses. I also encrypted the engine state with the hardware crypto unit, because "we ran it on a mainframe" should mean actually using the mainframe.`,
 
     navik: `NAVIK was our Smart India Hackathon 2026 entry (SIH26037, from MathWorks), and I led a team of six. The problem: self-driving assumes lanes. Indian roads have cows, auto-rickshaws cutting in, wrong-way bikes, potholes and monsoon roads.
 
@@ -43,7 +45,7 @@ The fun part was estimating depth without LiDAR — I use shadow gradients — a
 
     documind: `DocuMind is what I wish every "chat with your PDF" tool did: every answer cites the exact page and passage, and if the document doesn't contain the answer, it says so instead of making something up.
 
-It compares semantic, keyword and hybrid retrieval side by side, reranks with a cross-encoder, and runs on a local model — I QLoRA fine-tuned Qwen3-4B on my own laptop GPU and serve it through Ollama, so documents never leave the machine. There's a built-in evaluation suite (Precision@K, MRR, BERTScore, ROUGE) because I don't trust a RAG system I can't measure.`,
+It compares semantic, keyword and hybrid retrieval side by side, reranks with a cross-encoder, and runs on a local model through Ollama, so documents never leave the machine. I tried a QLoRA fine-tune of Qwen3-4B on my laptop's RTX 5050, but the stock model held up, so that's what it uses. There's a built-in evaluation suite (Precision@K, MRR, BERTScore, ROUGE) because I don't trust a RAG system I can't measure.`,
 
     "paws-care": `This one's personal — it's my family's veterinary clinic, and it's live. Pet owners book appointments with payment-gated slots through Razorpay, doctors and admins manage health records and schedules, bookings sync to Google Calendar and Meet, and emails go out through Resend.
 
@@ -51,11 +53,11 @@ It's the project that taught me what "production" means: real users, real money,
 
     resumeforge: `ResumeForge reads your resume the way an ATS and a recruiter would, scores it against a job description and suggests edits. Two rules I set: the score comes from a deterministic engine, never from the LLM, and every AI suggestion is labelled supported, inferred or unsupported so it can't quietly invent experience.
 
-It's a Windows app that runs 100% offline with a local model by default — your resume is about the most personal document you have, so it shouldn't need to leave your PC.`,
+It's live on the Microsoft Store as a Windows app that runs 100% offline with a local model by default — your resume is about the most personal document you have, so it shouldn't need to leave your PC.`,
 
-    "trust-tab": `TRUST-TAB is my research project: does a language model know when a financial table can't answer the question? I take FinQA and create five variants — answerable, missing evidence, contradictory numbers, questions about rows that don't exist, and ambiguous questions — then measure whether the model answers or abstains.
+    "trust-tab": `TableAbstain (working name TRUST-TAB) is my research project: does a language model know when a financial table can't answer the question? I built a benchmark of 10,485 items from 4,727 FinQA tables in five variants — answerable, missing evidence, contradiction, absent metric and underspecified — then measure whether the model answers or abstains.
 
-I track four confidence signals and ten metrics (abstention F1, AURC, calibration error and so on), and ran a pilot on Qwen2.5-7B. I'm writing it up as an IEEE-format paper. It's the same instinct as DocuMind: an AI that says "I don't know" is more useful than one that's confidently wrong.`,
+I track four confidence signals and metrics like selective accuracy, AURC and calibration error, and evaluated Qwen2.5-3B, Qwen2.5-7B and Llama-3.1-8B on one 8 GB GPU. The clearest finding: models abstain far more when evidence is missing than when numbers contradict or the question is underspecified. I'm writing it up as a paper. It's the same instinct as DocuMind: an AI that says "I don't know" is more useful than one that's confidently wrong.`,
 
     lumisphere: `You're standing in it. I wanted a portfolio that felt like walking into my room at night: pull the chain, the lamp comes on, and the work appears in its light.
 
@@ -229,8 +231,8 @@ I pick boring, reliable tools when I can and fancy ones only when they earn it.`
         test: (q) => /(\bnow\b|currently|working on|building|these days|latest|recent)/.test(q),
         answer: () => ({
             text: `Right now:\n\n${nowBuilding.map((n) => `• ${n.title} — ${n.detail}`).join("\n")}\n\nAnd I'm learning German — A2 now, aiming for B2.`,
-            followUps: ["Tell me about DocuMind", "What's next for you?"],
-            projects: ["documind", "resumeforge", "trust-tab"],
+            followUps: ["Tell me about HoldingPattern", "What's next for you?"],
+            projects: ["holdingpattern", "brahmilens", "trust-tab"],
         }),
     },
     {
@@ -250,9 +252,11 @@ Longer term: ${goals.longTerm.charAt(0).toLowerCase() + goals.longTerm.slice(1)}
         answer: () => ({
             text: `I'm an avgeek at heart — that's where "The Flight Tech Labs", my little brand for side projects, gets its name.
 
-I also love German engineering (I built a whole Škoda & Volkswagen buyer's guide just for fun, and I'm learning German), and Tamil culture — Oru Payanam Aayiram Kathaigal is a night bus journey through Tamil Nadu's food, cinema and music. Most of my "hobbies" end up as websites, honestly.`,
+I fly the default 737 MAX 8 in Microsoft Flight Simulator 2024 (Air India and Air India Express liveries, always), and I drive Euro Truck Simulator 2 with Indian bus mods — TNSTC, SETC, KSRTC, Volvo 9600 and 9400 — with custom liveries and route boards.
+
+I'm learning music from scratch in GarageBand because I love Indian music, especially Tamil film songs. I also love German engineering (I built a whole Škoda & Volkswagen buyer's guide just for fun, and I'm learning German), and Tamil culture and history — Oru Payanam Aayiram Kathaigal is a night bus journey through Tamil Nadu's food, cinema and music, and BrahmiLens reads Tamil-Brahmi inscriptions. Most of my "hobbies" end up as websites, honestly.`,
             followUps: ["What's your best project?", "How did you build this site?"],
-            projects: ["oru-payanam", "skoda", "kumarikandam"],
+            projects: ["holdingpattern", "oru-payanam", "brahmilens"],
         }),
     },
     {

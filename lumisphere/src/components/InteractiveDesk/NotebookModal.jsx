@@ -37,14 +37,14 @@ const RAGPipeline = {
         title: "Ideas & Research Log",
         icon: Sparkles,
         content: `* Researching Web Audio API FM Synthesis for custom mechanical keyboard sounds.
-* Exploring signed distance field (SDF) font rendering for high-DPI terminal text inside WebGL scene.
+* Exploring signed distance field (SDF) font rendering for high-DPI terminal text inside the WebGL scene.
 * Implementing zero-lag mouse coordinate transforms for 3D perspective lamp sway.`
     },
     {
         id: "philosophy",
         title: "Engineering Journal",
         icon: FileText,
-        content: `"Software is an artistic craft. Every pixel, every millisecond of transition, and every auditory feedback cue must combine to create a unforgettable sensory experience."`
+        content: `"Software is an artistic craft. Every pixel, every millisecond of transition, and every auditory feedback cue must combine to create a memorable sensory experience."`
     }
 ];
 
@@ -119,7 +119,7 @@ export default function NotebookModal({ isOpen, onClose }) {
                         </div>
 
                         <div className="mt-6 pt-4 border-t border-neutral-800 text-[11px] font-mono text-neutral-500 flex items-center justify-between">
-                            <span>Status: ENCRYPTED</span>
+                            <span>Status: Read-only</span>
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         </div>
                     </div>
@@ -159,8 +159,8 @@ export default function NotebookModal({ isOpen, onClose }) {
 
                         {/* Footer details */}
                         <div className="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-                            <span>Lumisphere Workspace v2.4 • Confidential</span>
-                            <span>Click tabs to flip pages</span>
+                            <span>Lumisphere Workspace v2.4 • Engineering Notes</span>
+                            <span>Select a tab to view another section</span>
                         </div>
                     </div>
                 </motion.div>

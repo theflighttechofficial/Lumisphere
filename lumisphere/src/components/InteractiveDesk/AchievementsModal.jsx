@@ -39,10 +39,10 @@ export default function AchievementsModal({ isOpen, onClose }) {
                             </div>
                             <div>
                                 <h3 className="font-mono text-sm font-bold text-amber-300">
-                                    ACHIEVEMENTS & SECRET RELICS
+                                    ACHIEVEMENTS & COLLECTIBLES
                                 </h3>
                                 <p className="text-[11px] font-mono text-neutral-400">
-                                    Progress: {unlockedCount} / {achievements.length} Badges • {collectiblesCount} / {collectibles.length} Relics
+                                    Progress: {unlockedCount} / {achievements.length} Badges • {collectiblesCount} / {collectibles.length} Collectibles
                                 </p>
                             </div>
                         </div>
@@ -61,7 +61,7 @@ export default function AchievementsModal({ isOpen, onClose }) {
                         <div>
                             <h4 className="font-mono text-xs font-bold uppercase text-amber-400 mb-3 flex items-center gap-1.5">
                                 <Sparkles className="w-4 h-4" />
-                                <span>Unlocked Badges</span>
+                                <span>Achievement Badges</span>
                             </h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                                 {achievements.map((item) => (
@@ -95,7 +95,7 @@ export default function AchievementsModal({ isOpen, onClose }) {
                         <div>
                             <h4 className="font-mono text-xs font-bold uppercase text-amber-400 mb-3 flex items-center gap-1.5">
                                 <Gift className="w-4 h-4" />
-                                <span>Hidden Collectibles Shelf</span>
+                                <span>Hidden Collectibles</span>
                             </h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                                 {collectibles.map((item) => (
@@ -111,7 +111,7 @@ export default function AchievementsModal({ isOpen, onClose }) {
                                         <div>
                                             <div className="font-mono text-xs font-bold">{item.name}</div>
                                             <div className="text-[10px] font-mono text-neutral-400">
-                                                {item.found ? `Found at ${item.location}` : "Hidden on desk"}
+                                                {item.found ? `Found at ${item.location}` : "Hidden on the desk"}
                                             </div>
                                         </div>
                                     </div>

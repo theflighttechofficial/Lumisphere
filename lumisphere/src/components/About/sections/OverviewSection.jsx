@@ -18,7 +18,7 @@ export default function OverviewSection({ viewerName, college, onNavigate, onOpe
             {/* Hero */}
             <div>
                 <p className="font-mono text-xs text-amber-400/90 mb-3">
-                    {viewerName ? `Hi ${viewerName}${college ? ` from ${college}` : ""} — thanks for stopping by.` : "Hi, thanks for stopping by."}
+                    {viewerName ? `Welcome, ${viewerName}${college ? ` from ${college}` : ""}. Thank you for visiting.` : "Welcome. Thank you for visiting."}
                 </p>
                 <h1 className="text-[28px] leading-[1.15] sm:text-4xl xl:text-[44px] font-bold tracking-tight text-white text-balance max-w-3xl">
                     {profile.headline.split("systems")[0]}
@@ -31,13 +31,13 @@ export default function OverviewSection({ viewerName, college, onNavigate, onOpe
                         onClick={() => onNavigate("projects")}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-zinc-950 text-sm font-semibold shadow-lg shadow-amber-400/20 hover:brightness-110"
                     >
-                        See my work <ArrowRight size={15} />
+                        View my work <ArrowRight size={15} />
                     </button>
                     <button
                         onClick={() => onNavigate("contact")}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-semibold hover:bg-white/10"
                     >
-                        Get in touch
+                        Contact me
                     </button>
                 </div>
             </div>
@@ -56,7 +56,7 @@ export default function OverviewSection({ viewerName, college, onNavigate, onOpe
 
             {/* How I work */}
             <div>
-                <SectionHeading eyebrow="What I do" title="Three layers, one pipeline" description="I work end to end: from raw data and models to the product people actually use." />
+                <SectionHeading eyebrow="What I do" title="Three layers, one pipeline" description="I work end to end, from raw data and models through to the product that people use." />
                 <div className="grid sm:grid-cols-3 gap-3">
                     {layers.map(({ icon: Icon, title, body }) => (
                         <Card key={title} className="p-5">
@@ -98,7 +98,7 @@ export default function OverviewSection({ viewerName, college, onNavigate, onOpe
                             <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
                             <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400" />
                         </span>
-                        Right now
+                        Currently working on
                     </h3>
                     <ul className="mt-4 space-y-3.5">
                         {nowBuilding.map((n) => (

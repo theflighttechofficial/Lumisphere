@@ -6,7 +6,7 @@ import { AudioEngine } from "../../utils/AudioEngine";
 import { SecretsManager } from "../../utils/SecretsManager";
 
 const WALLPAPERS = [
-    { id: "amber", name: "Cyber Amber", bg: "from-amber-950/80 via-black to-neutral-950", accent: "text-amber-400 border-amber-500/40" },
+    { id: "amber", name: "Classic Amber", bg: "from-amber-950/80 via-black to-neutral-950", accent: "text-amber-400 border-amber-500/40" },
     { id: "neon", name: "Midnight Neon", bg: "from-sky-950/80 via-black to-purple-950", accent: "text-sky-400 border-sky-500/40" },
     { id: "matrix", name: "Matrix Emerald", bg: "from-emerald-950/80 via-black to-neutral-950", accent: "text-emerald-400 border-emerald-500/40" },
 ];
@@ -53,7 +53,7 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
             case "help":
                 reply = [
                     "Available Commands:",
-                    "  help     - Show list of system commands",
+                    "  help     - List the available commands",
                     "  status   - Check system CPU & GPU memory load",
                     "  projects - View mounted projects",
                     "  whoami   - Display user context",
@@ -71,7 +71,7 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
                 ];
                 break;
             case "whoami":
-                reply = ["User: Lead Architect / Lumisphere Developer", "Access Level: ADMIN"];
+                reply = ["User: Guest Visitor", "Access Level: Standard"];
                 break;
             case "projects":
                 reply = ["Mounted Projects:", "1. L&T Hybrid RAG Spec Extractor", "2. AutoCAD SLD OCR Diagram Parser", "3. Lumisphere 3D Scene Engine"];
@@ -83,19 +83,19 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
                 SecretsManager.unlockAchievement("hacker");
                 SecretsManager.unlockAchievement("arcade");
                 window.dispatchEvent(new CustomEvent("lumisphere_open_modal", { detail: { modal: "arcade" } }));
-                reply = ["👾 ACCESS GRANTED: Launching Cyberpunk Retro Arcade..."];
+                reply = ["Launching the retro arcade..."];
                 break;
             case "devroom":
             case "vault":
                 SecretsManager.unlockAchievement("hacker");
                 SecretsManager.unlockAchievement("devroom");
                 window.dispatchEvent(new CustomEvent("lumisphere_open_modal", { detail: { modal: "devroom" } }));
-                reply = ["🚪 ACCESS GRANTED: Opening Confidential Developer Vault..."];
+                reply = ["Opening the hidden developer room..."];
                 break;
             case "matrix":
                 setWallpaper("matrix");
                 SecretsManager.unlockAchievement("hacker");
-                reply = ["⚡ MATRIX RAIN ACTIVATED. Color palette set to Matrix Emerald."];
+                reply = ["Matrix theme applied. Color palette set to Matrix Emerald."];
                 break;
             case "godmode":
                 SecretsManager.unlockAchievement("hacker");
@@ -104,15 +104,15 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
                 SecretsManager.unlockAchievement("arcade");
                 SecretsManager.unlockAchievement("devroom");
                 SecretsManager.unlockAchievement("collector");
-                reply = ["👑 GOD MODE ACTIVATED: All secret achievements unlocked!"];
+                reply = ["Developer shortcut applied. Hidden achievements have been unlocked."];
                 break;
             case "secrets":
                 SecretsManager.unlockAchievement("hacker");
                 reply = [
-                    "🔐 UNCOVERED SECRETS:",
+                    "HIDDEN FEATURES:",
                     "1. Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A",
-                    "2. Morse Code: Rhythmic lamp chain pulls (3 fast, 3 slow, 3 fast)",
-                    "3. Secret Terminal Commands: 'arcade', 'devroom', 'matrix', 'godmode', 'diary'"
+                    "2. Morse Code: Pull the lamp chain in a rhythm (3 fast, 3 slow, 3 fast)",
+                    "3. Hidden Terminal Commands: 'arcade', 'devroom', 'matrix', 'godmode', 'diary'"
                 ];
                 break;
             case "lumi":
@@ -121,19 +121,19 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
             case "pitch":
             case "summarize":
                 reply = [
-                    "VARUN, IN FOUR LINES:",
+                    "SUMMARY IN FOUR LINES:",
                     "• Varun Vaibhav — Data Analyst Intern (L&T Construction) & B.Tech AI Student.",
-                    "• Production RAG Spec Extractor: FAISS + BM25, 1,200+ pgs, 3-4 days -> ~15 min, $22->$2 per run.",
-                    "• Academic Standing: CGPA 7.8/10, climbing every semester.",
-                    "• Future Plans: MS in Data Science @ Arizona State University (ASU) 2029.",
-                    "💡 Light the lamp and use 'Ask me anything' under my name for more."
+                    "• Production RAG Spec Extractor: FAISS + BM25 across 1,200+ pages, cutting 3-4 days to ~15 min and $22 to $2 per run.",
+                    "• Academic Standing: CGPA 7.8/10, improving every semester.",
+                    "• Future Plans: MS in Data Science at Arizona State University (ASU), 2029.",
+                    "For more details, open the portfolio and use the AI assistant below my name."
                 ];
                 break;
             case "diary":
                 SecretsManager.unlockAchievement("hacker");
                 SecretsManager.unlockAchievement("historian");
                 window.dispatchEvent(new CustomEvent("lumisphere_open_modal", { detail: { modal: "devroom" } }));
-                reply = ["📜 Opening Developer Diary..."];
+                reply = ["Opening the developer diary..."];
                 break;
             case "clear":
                 setTerminalOutput([]);
@@ -254,7 +254,7 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
                                         type="text"
                                         value={terminalInput}
                                         onChange={(e) => setTerminalInput(e.target.value)}
-                                        placeholder="Type command (e.g. help, status, projects)..."
+                                        placeholder="Enter a command (e.g. help, status, projects)..."
                                         className="w-full bg-black/90 text-white font-mono text-xs pl-7 pr-4 py-2.5 rounded-xl border border-sky-500/40 focus:border-sky-400 focus:outline-none shadow-lg"
                                     />
                                 </div>
@@ -262,7 +262,7 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
                                     type="submit"
                                     className="px-4 py-2.5 bg-sky-500 hover:bg-sky-400 text-neutral-950 font-mono font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
                                 >
-                                    <span>Exec</span>
+                                    <span>Run</span>
                                     <Send className="w-3.5 h-3.5" />
                                 </button>
                             </form>
@@ -271,7 +271,7 @@ export default function MonitorDisplayModal({ isOpen, onClose }) {
                         <div className="flex-1 bg-black flex flex-col items-center justify-center text-neutral-600 font-mono text-xs">
                             <Power className="w-10 h-10 mb-2 opacity-40 animate-pulse" />
                             <span>MONITOR IN POWER SAVING MODE</span>
-                            <span className="text-[10px] text-neutral-700 mt-1">Press Power button on top to wake</span>
+                            <span className="text-[10px] text-neutral-700 mt-1">Press the power button above to wake the display</span>
                         </div>
                     )}
                 </motion.div>

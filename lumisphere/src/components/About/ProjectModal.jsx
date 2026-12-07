@@ -30,7 +30,7 @@ export function ProjectModal({ project, onClose, onShowCode }) {
                     )}
                     {article && (
                         <a href={article} target="_blank" rel="noopener noreferrer" className={`${linkBtn} border border-white/15 bg-white/5 text-white hover:bg-white/10`}>
-                            <PenLine size={15} /> Write-up
+                            <PenLine size={15} /> Article
                         </a>
                     )}
                     {video && (
@@ -40,12 +40,12 @@ export function ProjectModal({ project, onClose, onShowCode }) {
                     )}
                     {repo && (
                         <a href={repo} target="_blank" rel="noopener noreferrer" onClick={() => AudioEngine.playUISelect()} className={`${linkBtn} border border-white/15 bg-white/5 text-white hover:bg-white/10`}>
-                            <GithubIcon size={15} /> Code
+                            <GithubIcon size={15} /> Source code
                         </a>
                     )}
                     {live && (
                         <a href={live} target="_blank" rel="noopener noreferrer" onClick={() => AudioEngine.playUISelect()} className={`${linkBtn} bg-gradient-to-r from-amber-400 to-yellow-300 text-zinc-950 hover:brightness-110`}>
-                            Visit live <ExternalLink size={14} />
+                            Visit site <ExternalLink size={14} />
                         </a>
                     )}
                 </div>
@@ -100,7 +100,7 @@ export function CodeModal({ snippet, onClose, onToast }) {
         try {
             await navigator.clipboard.writeText(snippet.code);
             setCopied(true);
-            onToast("Snippet copied");
+            onToast("Code snippet copied to clipboard");
             setTimeout(() => setCopied(false), 1800);
         } catch {
             /* clipboard blocked — nothing to do */
@@ -115,7 +115,7 @@ export function CodeModal({ snippet, onClose, onToast }) {
             z="z-[310]"
             footer={
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <p className="text-[12px] text-zinc-500">Simplified sketch of the approach — not the production source.</p>
+                    <p className="text-[12px] text-zinc-500">This is a simplified sketch of the approach, not the production source code.</p>
                     <button onClick={copy} className={`${linkBtn} bg-amber-400 text-zinc-950 hover:bg-amber-300`}>
                         {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy"}
                     </button>

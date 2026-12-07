@@ -22,7 +22,7 @@ export default function ProjectCard({ project, onOpen }) {
                     onOpen(project);
                 }
             }}
-            aria-label={`Open ${project.title} details`}
+            aria-label={`View details for ${project.title}`}
             className="group relative h-full flex flex-col p-5 rounded-2xl border border-white/10 bg-white/[0.025] hover:border-amber-400/40 hover:bg-white/[0.04] cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
             <div className="flex items-center justify-between gap-2 mb-3">
@@ -50,12 +50,12 @@ export default function ProjectCard({ project, onOpen }) {
                 </div>
                 <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                     {project.links?.live && (
-                        <a href={project.links.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+                        <a href={project.links.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit the live site for ${project.title}`} className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
                             <ExternalLink size={15} />
                         </a>
                     )}
                     {project.links?.repo ? (
-                        <a href={project.links.repo} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`} className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
+                        <a href={project.links.repo} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10">
                             <GithubIcon size={15} />
                         </a>
                     ) : (

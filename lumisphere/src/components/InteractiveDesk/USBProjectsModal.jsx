@@ -113,7 +113,7 @@ export default function USBProjectsModal({ isOpen, onClose }) {
                     {/* Footer */}
                     <div className="bg-neutral-900 px-6 py-3 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
                         <span>USB File System: ext4 / encrypted</span>
-                        <span>Click eject or close to unmount</span>
+                        <span>Close this window to unmount the drive</span>
                     </div>
                 </motion.div>
             </div>

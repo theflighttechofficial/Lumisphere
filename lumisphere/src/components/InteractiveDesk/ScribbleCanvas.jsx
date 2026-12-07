@@ -5,12 +5,12 @@ import { Edit3, Eraser, Trash2, X, Check } from "lucide-react";
 import { AudioEngine } from "../../utils/AudioEngine";
 
 const PEN_COLORS = [
-    { name: "Cyber Amber", color: "#fbbf24" },
+    { name: "Amber", color: "#fbbf24" },
     { name: "Neon Cyan", color: "#38bdf8" },
     { name: "Emerald Green", color: "#34d399" },
     { name: "Electric Purple", color: "#c084fc" },
     { name: "Hot Pink", color: "#f472b6" },
-    { name: "Crisp White", color: "#ffffff" }
+    { name: "White", color: "#ffffff" }
 ];
 
 export default function ScribbleCanvas({ isOpen, onClose }) {
@@ -139,7 +139,7 @@ export default function ScribbleCanvas({ isOpen, onClose }) {
                     <div className="flex items-center gap-2 px-2 border-r border-neutral-800">
                         <Edit3 className="w-5 h-5 text-amber-400" />
                         <span className="font-mono text-xs font-bold text-amber-300">
-                            DESK DOODLE MODE
+                            DESK SKETCH MODE
                         </span>
                     </div>
 

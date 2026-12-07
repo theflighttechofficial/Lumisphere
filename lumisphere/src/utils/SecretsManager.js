@@ -2,29 +2,29 @@ import { AudioEngine } from "./AudioEngine";
 
 // Initial Secrets Registry
 const INITIAL_ACHIEVEMENTS = [
-    { id: "konami", name: "Konami Master", desc: "Entered the legendary ↑ ↑ ↓ ↓ ← → ← → B A code.", icon: "🕹️", unlocked: false },
-    { id: "morse", name: "Morse Decoder", desc: "Flashed the Lamp Pull Chain in S.O.S rhythm.", icon: "⚡", unlocked: false },
-    { id: "hacker", name: "Terminal Hacker", desc: "Executed a secret command in the desk terminal.", icon: "💻", unlocked: false },
-    { id: "arcade", name: "Arcade Champion", desc: "Played the Retro Cyberpunk Arcade mini-game.", icon: "👾", unlocked: false },
-    { id: "devroom", name: "Key to the Vault", desc: "Discovered the Hidden Developer Room.", icon: "🚪", unlocked: false },
-    { id: "historian", name: "Developer Historian", desc: "Read the confidential Developer Diary.", icon: "📜", unlocked: false },
-    { id: "collector", name: "Relic Hunter", desc: "Found all 4 hidden desk collectibles.", icon: "💎", unlocked: false },
-    { id: "stylist", name: "Master Stylist", desc: "Unlocked a secret UI color theme.", icon: "🎨", unlocked: false },
+    { id: "konami", name: "Konami Code", desc: "Entered the classic ↑ ↑ ↓ ↓ ← → ← → B A sequence.", icon: "🕹️", unlocked: false },
+    { id: "morse", name: "Morse Signal", desc: "Pulled the lamp chain in an S.O.S rhythm.", icon: "⚡", unlocked: false },
+    { id: "hacker", name: "Terminal Commands", desc: "Ran a hidden command in the desk terminal.", icon: "💻", unlocked: false },
+    { id: "arcade", name: "Retro Arcade", desc: "Played the retro arcade mini-game.", icon: "👾", unlocked: false },
+    { id: "devroom", name: "Developer Room", desc: "Discovered the hidden developer room.", icon: "🚪", unlocked: false },
+    { id: "historian", name: "Developer Diary", desc: "Read the developer diary.", icon: "📜", unlocked: false },
+    { id: "collector", name: "Full Collection", desc: "Found all 4 hidden desk collectibles.", icon: "💎", unlocked: false },
+    { id: "stylist", name: "Custom Theme", desc: "Unlocked a hidden UI color theme.", icon: "🎨", unlocked: false },
 ];
 
 const INITIAL_COLLECTIBLES = [
-    { id: "keycap", name: "Golden Mech Keycap", location: "Mechanical Keyboard", found: false, icon: "⌨️" },
-    { id: "floppy", name: "Cyber Floppy Disk 1.44MB", location: "USB Drive / Storage", found: false, icon: "💾" },
-    { id: "relic", name: "Quantum Core Relic", location: "Hidden Dev Room", found: false, icon: "🔮" },
+    { id: "keycap", name: "Golden Keycap", location: "Mechanical Keyboard", found: false, icon: "⌨️" },
+    { id: "floppy", name: "Floppy Disk 1.44MB", location: "USB Drive / Storage", found: false, icon: "💾" },
+    { id: "relic", name: "Crystal Paperweight", location: "Hidden Developer Room", found: false, icon: "🔮" },
     { id: "coin", name: "Retro Arcade Token", location: "Retro Arcade", found: false, icon: "🪙" },
 ];
 
 const DRONE_HINTS = [
-    "💡 Cryptic Hint: Try entering the legendary 8-bit Konami code on your keyboard: ↑ ↑ ↓ ↓ ← → ← → B A!",
-    "⚡ Cryptic Hint: Pull the Lamp chain rhythmically (3 fast, 3 slow, 3 fast) to send an S.O.S Morse signal!",
-    "💻 Cryptic Hint: Open the Desk Monitor Terminal and type secret commands like 'arcade', 'matrix', or 'diary'!",
-    "🚪 Cryptic Hint: Type 'devroom' in the terminal or solve the Morse code to enter the Hidden Vault!",
-    "💎 Cryptic Hint: Click around desk objects to uncover 4 hidden ancient developer relics!"
+    "Hint: Enter the classic 8-bit Konami code on your keyboard: ↑ ↑ ↓ ↓ ← → ← → B A.",
+    "Hint: Pull the lamp chain in a rhythm (3 fast, 3 slow, 3 fast) to send an S.O.S Morse signal.",
+    "Hint: Open the desk monitor terminal and enter hidden commands such as 'arcade', 'matrix', or 'diary'.",
+    "Hint: Type 'devroom' in the terminal, or complete the Morse code signal, to open the hidden developer room.",
+    "Hint: Explore the desk objects to find 4 hidden collectibles."
 ];
 
 class SecretsManagerClass {

@@ -15,7 +15,7 @@ function DecryptingText({ text, isLoading }) {
         }
 
         let iteration = 0;
-        const targetText = "CONNECTING GATEWAY...";
+        const targetText = "OPENING PORTFOLIO...";
         const interval = setInterval(() => {
             setDisplayText(() => {
                 return targetText
@@ -102,7 +102,7 @@ export default function PremiumButton({
                             className="w-4.5 h-4.5 rounded-full border-[2px] border-red-500/20 border-t-red-500"
                         />
                         <span className="text-red-400 text-[11px] font-extrabold tracking-[0.15em] uppercase font-mono">
-                            <DecryptingText text="Verifying..." isLoading={isLoading} />
+                            <DecryptingText text="Opening portfolio..." isLoading={isLoading} />
                         </span>
                     </div>
                 ) : (

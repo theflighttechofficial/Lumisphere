@@ -47,16 +47,12 @@
       │
       ▼
   ┌─────────────────────────────────┐
-  │   🎥 Cinematic Intro Video      │  (once per session, skippable with ?skipintro)
-  └─────────────────┬───────────────┘
-                    │
-                    ▼
-  ┌─────────────────────────────────┐
   │   🌃 Dark Room — Lamp OFF       │
   │   • GPU particle backdrop       │
   │   • Stars, nebula, moon, aurora │
   │   • Pull-chain hint pulses      │
-  └─────────────────┬───────────────┘
+  │   • "Are you a recruiter?" ─────┼──► straight to the Portfolio
+  └─────────────────┬───────────────┘    (no sign-in, no showreel)
                     │  Pull chain / press Enter / tap hint
                     ▼
   ┌─────────────────────────────────┐
@@ -69,6 +65,11 @@
   │   • Login Card rises up         │
   └─────────────────┬───────────────┘
                     │  Enter name (or guest)
+                    ▼
+  ┌─────────────────────────────────┐
+  │   🎥 Showreel                   │  (once per session; "Skip to main content",
+  └─────────────────┬───────────────┘   Esc, or ?skipintro to bypass)
+                    │
                     ▼
   ┌─────────────────────────────────┐
   │   🖥️ Portfolio (AboutPage)      │
@@ -326,7 +327,7 @@ lumisphere/
 │   ├── favicon.svg
 │   └── icons.svg
 └── src/
-    ├── App.jsx                    # Root — intro video gate → LoginPage
+    ├── App.jsx                    # Root — LoginPage + post-sign-in showreel overlay
     ├── main.jsx
     │
     ├── context/
@@ -408,7 +409,7 @@ lumisphere/
     │       ├── GlassBorder.jsx
     │       ├── GlassTiltCard.jsx
     │       ├── InputField.jsx
-    │       ├── IntroVideo.jsx            # Cinematic intro (once per session)
+    │       ├── IntroVideo.jsx            # Showreel after sign-in (once per session)
     │       ├── LampReflection.jsx
     │       ├── MagneticCustomCursor.jsx  # Spring-physics magnetic cursor
     │       ├── NoiseLayer.jsx
@@ -512,7 +513,7 @@ npm run lint
 | **Tablet** | Environment panel moves to top-left corner icon. |
 | **Desktop** | Full 3-column portfolio layout, draggable environment panel, interactive cursor. |
 
-The intro plays once per browser **session** (not per page load). Add `?skipintro` to the URL to bypass it at any time.
+The showreel plays after sign-in, once per browser **session** (not per page load). Visitors can skip it with **Skip to main content** or Esc, and `?skipintro` in the URL bypasses it entirely. Recruiters can use the **Are you a recruiter?** button on the landing page to open the portfolio directly, without the sign-in card or the showreel.
 
 ---
 

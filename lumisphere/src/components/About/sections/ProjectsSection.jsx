@@ -29,8 +29,8 @@ export default function ProjectsSection({ onOpenProject }) {
         <motion.div {...sectionMotion}>
             <SectionHeading
                 eyebrow="Projects"
-                title={`${projects.length} things I've built`}
-                description="Production tools, research, hackathon builds and products. Tap any card for the full story, metrics and links."
+                title={`${projects.length} projects I have built`}
+                description="The collection covers production tools, research, hackathon projects and products. Select any card to view its full details, metrics and links."
             />
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
@@ -58,7 +58,7 @@ export default function ProjectsSection({ onOpenProject }) {
                     <input
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search by name or tech…"
+                        placeholder="Search by name or tool…"
                         aria-label="Search projects"
                         className="w-full pl-9 pr-8 py-2 rounded-xl bg-black/40 border border-white/10 text-base md:text-sm text-white placeholder-zinc-500 outline-none focus:border-amber-400/60"
                     />
@@ -79,7 +79,7 @@ export default function ProjectsSection({ onOpenProject }) {
                     ))}
                 </MotionList>
             ) : (
-                <p className="py-16 text-center text-sm text-zinc-500">Nothing matches “{query}”. Try a technology like “React” or “FAISS”.</p>
+                <p className="py-16 text-center text-sm text-zinc-500">No projects match “{query}”. Try searching for a tool such as “React” or “FAISS”.</p>
             )}
         </motion.div>
     );

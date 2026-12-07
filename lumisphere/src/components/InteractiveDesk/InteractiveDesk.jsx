@@ -93,7 +93,7 @@ export default function InteractiveDesk() {
                         <div className="flex items-center gap-1.5 mb-1">
                             <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
                             <span className="font-mono text-[10px] font-bold text-amber-300 tracking-wider uppercase">
-                                DESK RIG
+                                WORKSPACE
                             </span>
                         </div>
                         <span className="text-[9px] font-mono text-neutral-400">Interactive</span>
@@ -122,7 +122,7 @@ export default function InteractiveDesk() {
                         <DeskObject
                             id="mug"
                             label="Coffee Mug"
-                            subtitle={steamActive ? "Steam ON" : "Warm Up"}
+                            subtitle={steamActive ? "Steam On" : "Steam Off"}
                             shortcut="Click"
                             icon={Coffee}
                             badgeText={mugSipCount > 0 ? `Sips: ${mugSipCount}` : null}
@@ -160,7 +160,7 @@ export default function InteractiveDesk() {
                         <DeskObject
                             id="mouse"
                             label="Mouse"
-                            subtitle={mouseLaserActive ? "Laser RGB" : "Click DPI"}
+                            subtitle={mouseLaserActive ? "Glow On" : "Glow Off"}
                             shortcut="Click"
                             icon={Mouse}
                             glowColor="rgba(56, 189, 248, 0.4)"
@@ -194,7 +194,7 @@ export default function InteractiveDesk() {
                         <DeskObject
                             id="pen"
                             label="Pen"
-                            subtitle="Doodle Mode"
+                            subtitle="Sketch Mode"
                             shortcut="Click"
                             icon={Edit3}
                             glowColor="rgba(52, 211, 153, 0.4)"
@@ -264,8 +264,8 @@ export default function InteractiveDesk() {
                 <button
                     onClick={() => setIsCollapsed(!isCollapsed)}
                     className="absolute -right-7 top-1/2 -translate-y-1/2 w-7 h-12 bg-neutral-900 border border-amber-500/40 text-amber-400 rounded-r-lg flex items-center justify-center hover:bg-neutral-800 shadow-lg z-50 transition cursor-pointer"
-                    title={isCollapsed ? "Expand Desk Rig" : "Collapse Desk Rig"}
-                    aria-label={isCollapsed ? "Expand desk rig" : "Collapse desk rig"}
+                    title={isCollapsed ? "Expand Workspace Panel" : "Collapse Workspace Panel"}
+                    aria-label={isCollapsed ? "Expand workspace panel" : "Collapse workspace panel"}
                 >
                     {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
                 </button>

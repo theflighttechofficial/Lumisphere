@@ -47,7 +47,7 @@ const quickStats = [
     { value: education.cgpa, label: "CGPA" },
     { value: projects.length, label: "Projects" },
     { value: experience.length, label: "Internships" },
-    { value: certifications.length, label: "Certs" },
+    { value: certifications.length, label: "Certificates" },
 ];
 
 export default function AboutPage() {
@@ -168,8 +168,8 @@ export default function AboutPage() {
                                 </button>
                                 <button
                                     onClick={signOut}
-                                    aria-label="Leave portfolio"
-                                    title="Turn off the lamp"
+                                    aria-label="Sign out"
+                                    title="Sign out and return to the start page"
                                     className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10"
                                 >
                                     <LogOut size={16} />
@@ -208,7 +208,7 @@ export default function AboutPage() {
                             </span>
                             <span className="min-w-0 flex-1">
                                 <span className="block text-[14px] font-semibold text-white">Ask Lumi AI about me</span>
-                                <span className="block text-[12px] text-zinc-400 truncate">Projects, internships, plans — in my words</span>
+                                <span className="block text-[12px] text-zinc-400 truncate">Answers about my projects, internships and plans</span>
                             </span>
                             <ArrowRight size={16} className="shrink-0 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
                         </button>
@@ -218,7 +218,7 @@ export default function AboutPage() {
                                 <FileText size={16} /> Résumé
                             </button>
                             <a href={`mailto:${profile.email}`} className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 text-white py-2.5 text-[13px] font-semibold hover:bg-white/10">
-                                <Mail size={16} /> Email me
+                                <Mail size={16} /> Send an email
                             </a>
                         </div>
 
@@ -267,7 +267,7 @@ export default function AboutPage() {
                                         ))}
                                     </div>
                                 </div>
-                                <p className="absolute bottom-2 left-3 font-mono text-[10px] text-amber-400/80 pointer-events-none">drag to rotate · morphs per section</p>
+                                <p className="absolute bottom-2 left-3 font-mono text-[10px] text-amber-400/80 pointer-events-none">Drag to rotate · Shape varies by section</p>
                             </div>
                         )}
 
@@ -348,10 +348,10 @@ export default function AboutPage() {
                         </AnimatePresence>
 
                         <footer className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-zinc-500">
-                            <span>© {new Date().getFullYear()} {profile.name} · Built with React, Three.js & a lot of light.</span>
+                            <span>© {new Date().getFullYear()} {profile.name} · Built with React and Three.js.</span>
                             <span className="flex items-center gap-4">
                                 <a href="/varun-vaibhav" className="hover:text-amber-300">Text-only profile</a>
-                                <button onClick={signOut} className="hover:text-amber-300">Turn the lamp off ↩</button>
+                                <button onClick={signOut} className="hover:text-amber-300">Sign out ↩</button>
                             </span>
                         </footer>
                     </div>

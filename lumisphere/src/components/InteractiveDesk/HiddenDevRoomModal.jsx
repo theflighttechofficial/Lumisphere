@@ -7,19 +7,19 @@ import { SecretsManager } from "../../utils/SecretsManager";
 
 const DEV_DIARY_ENTRIES = [
     {
-        date: "Night 1: The Vision",
+        date: "Night 1: The Concept",
         title: "Creating Lumisphere's WebGL Atmosphere",
-        content: "I wanted a workspace that feels alive—where the lamp isn't just a static SVG, but a physical pendulum swinging to sine waves with GLSL volumetric light cone shaders."
+        content: "I wanted a workspace that feels alive, in which the lamp is not a static SVG but a physical pendulum that swings along sine waves, complete with GLSL volumetric light-cone shaders."
     },
     {
         date: "Night 3: Audio Synthesis",
         title: "Zero-Asset Web Audio Engine",
-        content: "Instead of downloading 5MB of MP3 audio samples, every single mechanical click, ceramic cup clink, and rain hiss is generated mathematically in real time via Web Audio API oscillators and noise buffers."
+        content: "Rather than downloading 5MB of MP3 audio samples, every mechanical click, ceramic cup clink, and rain hiss is generated mathematically in real time using Web Audio API oscillators and noise buffers."
     },
     {
         date: "Night 5: GenAI & RAG Pipeline",
         title: "Industrial Specification Extractors",
-        content: "Engineered a hybrid FAISS vector + BM25 keyword RAG pipeline for L&T construction blueprints. Reranking document chunks cut LLM token costs from $22 down to $2 per document run."
+        content: "I engineered a hybrid FAISS vector and BM25 keyword RAG pipeline for L&T construction blueprints. Reranking document chunks reduced LLM token costs from $22 to $2 per document run."
     }
 ];
 
@@ -53,10 +53,10 @@ export default function HiddenDevRoomModal({ isOpen, onClose }) {
                             </div>
                             <div>
                                 <h3 className="font-mono text-sm font-bold text-amber-300">
-                                    CONFIDENTIAL DEVELOPER VAULT
+                                    HIDDEN DEVELOPER ROOM
                                 </h3>
                                 <p className="text-[11px] font-mono text-neutral-400">
-                                    Hidden Room • Raw Engineering Prototypes & Diary
+                                    Engineering Prototypes & Developer Diary
                                 </p>
                             </div>
                         </div>
@@ -139,7 +139,7 @@ export default function HiddenDevRoomModal({ isOpen, onClose }) {
                                         <span>3D WebGPU Instanced Mesh Particle System</span>
                                     </div>
                                     <p className="text-neutral-400 leading-relaxed text-[11px]">
-                                        Prototype rendering 100,000 instanced dust motes reacting to volumetric lamp ray fields with GPU compute shaders.
+                                        A prototype that renders 100,000 instanced dust motes reacting to volumetric lamp ray fields, using GPU compute shaders.
                                     </p>
                                 </div>
 
@@ -149,7 +149,7 @@ export default function HiddenDevRoomModal({ isOpen, onClose }) {
                                         <span>Autonomous Agent LLM Reranking Core</span>
                                     </div>
                                     <p className="text-neutral-400 leading-relaxed text-[11px]">
-                                        Reciprocal Rank Fusion (RRF) algorithm combining BM25 keyword search scores with FAISS HNSW vector distances.
+                                        A Reciprocal Rank Fusion (RRF) algorithm that combines BM25 keyword search scores with FAISS HNSW vector distances.
                                     </p>
                                 </div>
                             </div>
@@ -173,8 +173,8 @@ export default function HiddenDevRoomModal({ isOpen, onClose }) {
 
                     {/* Footer */}
                     <div className="bg-neutral-900 px-6 py-3 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                        <span>Access Level: AUTHORIZED</span>
-                        <span>Relic Unlocked: Quantum Core Relic 🔮</span>
+                        <span>Achievement Unlocked: Developer Room</span>
+                        <span>Collectible Found: Crystal Paperweight</span>
                     </div>
                 </motion.div>
             </div>

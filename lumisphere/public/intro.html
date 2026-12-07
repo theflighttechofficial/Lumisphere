@@ -46,10 +46,10 @@ body.render #ui,body.render #hint{display:none}
 
 <!-- S2 — slot reel -->
 <section class="sc" id="s2" style="background:#FF4A1C;color:#0A0A0B">
-  <div class="mono abs" style="left:104px;top:118px;font-size:24px;letter-spacing:.16em">2026 — WHAT I'VE BEEN BUILDING</div>
+  <div class="mono abs" style="left:104px;top:118px;font-size:24px;letter-spacing:.16em">2026 — WHAT I HAVE BEEN BUILDING</div>
   <div class="mask" style="left:92px;top:396px;width:1780px;height:230px"><div id="s2reel"></div></div>
   <div class="abs" style="left:104px;top:640px;width:1712px;height:3px;background:#0A0A0B;transform-origin:left" id="s2rule"></div>
-  <div class="serif abs" id="s2foot" style="left:104px;top:690px;font-size:70px">…from one desk in Chennai.</div>
+  <div class="serif abs" id="s2foot" style="left:104px;top:690px;font-size:70px">All built at a single desk in Chennai.</div>
 </section>
 
 <div id="vigs"></div>
@@ -133,11 +133,11 @@ var VIGS=[
  {id:'navik',bg:'#FFFFFF',fg:'#111827',acc:'#2563EB',cat:'SMART INDIA HACKATHON 2026 · NATIONAL ROUND',title:['NAVIK'],sub:'Adaptive path planning for unstructured Indian roads.',tags:['Team lead of 6','Canvas + SVG','Custom physics'],viz:vizNavik},
  {id:'lt',bg:'#0E1A2B',fg:'#EAF0F7',acc:'#5FD4FF',cat:'L&amp;T CONSTRUCTION · DATA ANALYST INTERN',title:['SPEC','EXTRACTOR'],sub:'Hybrid RAG that turns PDFs into Excel, for a fraction of the cost.',tags:['FAISS + BM25 + RRF','GPT-4o-mini','OCR SLD extractor'],viz:vizLT},
  {id:'anchora',bg:'#F7F4EF',fg:'#2A2118',acc:'#B86F22',cat:'SAAS · REACT + SUPABASE + TYPESCRIPT',title:['ANCHORA'],sub:'A freelancer workspace and a startup ecosystem in one product.',tags:['~60 routes','5 roles','AI cofounder matching'],viz:vizAnchora},
- {id:'road',bg:'#151515',fg:'#F2F2F2',acc:'#FFD400',cat:'COMPUTER VISION · SRIHER RESEARCH DAY 2026',title:['ROAD-AI'],sub:'An ensemble YOLOv8 that spots road damage, and knows when it’s unsure.',tags:['YOLOv8 ensemble','MC Dropout','Civic reporting'],viz:vizRoad},
- {id:'paws',bg:'#EAF3EC',fg:'#16301F',acc:'#2E8B57',cat:'LIVE CLIENT SITE',title:['PAWS &amp;','CARE'],sub:'My dad’s vet clinic, now taking bookings and payments online.',tags:['React + Node','Razorpay','Google Calendar sync'],viz:vizPaws},
+ {id:'road',bg:'#151515',fg:'#F2F2F2',acc:'#FFD400',cat:'COMPUTER VISION · SRIHER RESEARCH DAY 2026',title:['ROAD-AI'],sub:'An ensemble YOLOv8 model that detects road damage and knows when it is uncertain.',tags:['YOLOv8 ensemble','MC Dropout','Civic reporting'],viz:vizRoad},
+ {id:'paws',bg:'#EAF3EC',fg:'#16301F',acc:'#2E8B57',cat:'LIVE CLIENT SITE',title:['PAWS &amp;','CARE'],sub:'My father’s veterinary clinic, now accepting bookings and payments online.',tags:['React + Node','Razorpay','Google Calendar sync'],viz:vizPaws},
  {id:'tab',bg:'#F4F4F2',fg:'#111111',acc:'#6A3DF0',cat:'RESEARCH PAPER · IEEE FORMAT',title:['TABLE','ABSTAIN'],sub:'A benchmark for teaching LLMs when not to answer.',tags:['Built from FinQA','Qwen2.5-7B pilot','Co-authored'],viz:vizTab},
  {id:'lem',bg:'#EFE3C8',fg:'#2B2118',acc:'#8E2F1F',cat:'RESEARCH PAPER + WEB EXPLORER',title:['LEMURIA'],sub:'Three histories of a continent that never sank.',tags:['Sclater · Blavatsky · Kumari Kandam','Co-authored','Interactive map'],viz:vizLem},
- {id:'more',bg:INK,fg:PAPER,acc:ACC,cat:'ALSO SHIPPING',title:[],sub:'',tags:[],viz:vizMore}
+ {id:'more',bg:INK,fg:PAPER,acc:ACC,cat:'OTHER PROJECTS',title:[],sub:'',tags:[],viz:vizMore}
 ];
 var vigEls=[];
 VIGS.forEach(function(v,i){
@@ -285,7 +285,7 @@ function vizTab(root,v){
   });});
   h+='<div class="abs" data-n="hl" style="left:-4px;top:68px;width:174px;height:74px;border:4px solid '+v.acc+';border-radius:6px"></div></div>'
    +'<div class="mono abs" data-n="s1" style="left:40px;top:560px;font-size:26px;opacity:.6">Searching rows…</div>'
-   +'<div class="abs" data-n="ab" style="left:40px;top:540px;padding:20px 30px;background:'+v.acc+';color:#fff;border-radius:16px;transform-origin:left center"><span class="big" style="font-size:52px">ABSTAIN</span><span class="mono" style="font-size:22px;margin-left:18px;opacity:.9">2023 isn’t in the table</span></div>';
+   +'<div class="abs" data-n="ab" style="left:40px;top:540px;padding:20px 30px;background:'+v.acc+';color:#fff;border-radius:16px;transform-origin:left center"><span class="big" style="font-size:52px">ABSTAIN</span><span class="mono" style="font-size:22px;margin-left:18px;opacity:.9">2023 is not in the table</span></div>';
   root.innerHTML=h;
   var q=root.querySelector('[data-n="q"]'),hl=root.querySelector('[data-n="hl"]'),s1=root.querySelector('[data-n="s1"]'),ab=root.querySelector('[data-n="ab"]');
   return function(l){
@@ -441,5 +441,6 @@ if(reduce){t=DUR;}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){last=performance.now();requestAnimationFrame(loop);});
 })();
 </script>
+<script>document.addEventListener('keydown',function(e){if(e.key==='Escape'&&window.parent!==window){window.parent.postMessage('intro-done','*');}});</script>
 </body>
 </html>

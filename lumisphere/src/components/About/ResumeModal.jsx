@@ -95,9 +95,9 @@ export default function ResumeModal({ onClose, onToast }) {
         AudioEngine.playUISelect();
         try {
             await navigator.clipboard.writeText(plainTextResume());
-            onToast("Plain-text résumé copied");
+            onToast("Plain-text résumé copied to clipboard");
         } catch {
-            onToast("Clipboard is blocked in this browser");
+            onToast("Clipboard access is blocked in this browser");
         }
     };
 

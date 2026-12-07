@@ -6,16 +6,16 @@ import {
 } from "../../data/profile";
 import { themePalettes } from "./themes";
 
-const HELP = `Commands
-  about            Who I am, in 4 lines
+const HELP = `Available commands
+  about            Profile summary in 4 lines
   exp              Internships
   projects         List every project
   open <name>      Open a project (e.g. open documind)
-  skills           Jump to the skills section
+  skills           Go to the skills section
   certs            Certifications
   awards           Hackathons, research & competitions
-  goals            What's next
-  contact          How to reach me
+  goals            Short-term and long-term goals
+  contact          Contact details
   resume           Open the résumé
   theme <name>     amber | green | cyan | purple | red
   dim <0-100>      Set the lamp brightness
@@ -27,7 +27,7 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
     const [input, setInput] = useState("");
     const [history, setHistory] = useState(() => [
         { text: `lumisphere shell — ${profile.name}`, type: "system" },
-        { text: `Welcome${viewerName ? `, ${viewerName}` : ""}${college ? ` from ${college}` : ""}. Type 'help' or tap a chip below.`, type: "output" },
+        { text: `Welcome${viewerName ? `, ${viewerName}` : ""}${college ? ` from ${college}` : ""}. Type 'help' to see all commands, or select a shortcut below.`, type: "output" },
     ]);
     const [past, setPast] = useState([]);
     const [pastIdx, setPastIdx] = useState(-1);
@@ -62,12 +62,12 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                 break;
             case "exp":
             case "experience":
-                out = experience.map((e) => `▸ ${e.role} @ ${e.company} (${e.period})\n  ${e.metrics.join(" · ")}`).join("\n");
+                out = experience.map((e) => `▸ ${e.role} at ${e.company} (${e.period})\n  ${e.metrics.join(" · ")}`).join("\n");
                 onNavigate("experience");
                 break;
             case "projects":
             case "ls":
-                out = projects.map((p) => `  ${p.id.padEnd(16)} ${p.title}`).join("\n") + "\n\nTry: open <id>";
+                out = projects.map((p) => `  ${p.id.padEnd(16)} ${p.title}`).join("\n") + "\n\nType 'open <id>' to view a project.";
                 break;
             case "open":
             case "cat": {
@@ -76,13 +76,13 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                     out = `Opening ${p.title}…`;
                     onOpenProject(p);
                 } else {
-                    out = `No project matches '${arg}'. Type 'projects' to list them.`;
+                    out = `No project matches '${arg}'. Type 'projects' to see the full list.`;
                     type = "error";
                 }
                 break;
             }
             case "skills":
-                out = "Jumping to skills…";
+                out = "Opening the skills section…";
                 onNavigate("skills");
                 break;
             case "certs":
@@ -92,14 +92,14 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                 out = achievements.map((a) => `★ ${a.title}\n  ${a.detail}`).join("\n");
                 break;
             case "goals":
-                out = `Next: ${goals.shortTerm}\nLater: ${goals.longTerm}`;
+                out = `Short term: ${goals.shortTerm}\nLong term: ${goals.longTerm}`;
                 break;
             case "contact":
                 out = [`Email     ${profile.email}`, ...socials.map((s) => `${s.label.padEnd(9)} ${s.url.replace(/^https?:\/\/(www\.)?/, "")}`)].join("\n");
                 break;
             case "resume":
             case "cv":
-                out = "Opening résumé…";
+                out = "Opening the résumé…";
                 onOpenResume();
                 break;
             case "theme":
@@ -107,7 +107,7 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                     onTheme(arg.toLowerCase());
                     out = `Theme set to ${arg.toLowerCase()}.`;
                 } else {
-                    out = `Themes: ${Object.keys(themePalettes).join(", ")}`;
+                    out = `Available themes: ${Object.keys(themePalettes).join(", ")}`;
                     type = "error";
                 }
                 break;
@@ -115,7 +115,7 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                 const v = Number.parseInt(arg, 10);
                 if (Number.isFinite(v) && v >= 0 && v <= 100) {
                     onDim(v);
-                    out = `Lamp set to ${v}%.`;
+                    out = `Lamp brightness set to ${v}%.`;
                 } else {
                     out = "Usage: dim <0-100>";
                     type = "error";
@@ -123,14 +123,14 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                 break;
             }
             case "sudo":
-                out = "Nice try. Hiring me is the only privilege escalation available. → contact";
+                out = "Administrator privileges are not available here. Type 'contact' for my contact details.";
                 break;
             case "clear":
                 setHistory([]);
                 setInput("");
                 return;
             default:
-                out = `command not found: ${cmd}. Type 'help'.`;
+                out = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
                 type = "error";
         }
 
@@ -163,7 +163,7 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                         <TerminalSquare size={13} className="text-amber-400" /> varun@lumisphere:~
                     </span>
                 </div>
-                <span className="font-mono text-[11px] text-zinc-500 hidden sm:inline">↑↓ history</span>
+                <span className="font-mono text-[11px] text-zinc-500 hidden sm:inline">↑↓ History</span>
             </div>
 
             <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 font-mono text-[12.5px] leading-relaxed space-y-1.5 select-text" aria-live="polite">
@@ -211,7 +211,7 @@ export default function Terminal({ viewerName, college, onNavigate, onOpenProjec
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}
-                    placeholder="type a command…"
+                    placeholder="Type a command…"
                     className="flex-1 bg-transparent outline-none font-mono text-base sm:text-[13px] text-white px-2.5 py-2.5 placeholder-zinc-600 caret-amber-400"
                 />
             </form>

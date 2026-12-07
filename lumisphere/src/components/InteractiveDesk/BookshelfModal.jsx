@@ -114,7 +114,7 @@ export default function BookshelfModal({ isOpen, onClose }) {
                         </div>
 
                         <div className="mt-6 text-[11px] font-mono text-neutral-500 flex items-center justify-between">
-                            <span>Library Status: ONLINE</span>
+                            <span>Reading List</span>
                             <Bookmark className="w-4 h-4 text-amber-400" />
                         </div>
                     </div>
@@ -161,7 +161,7 @@ export default function BookshelfModal({ isOpen, onClose }) {
 
                         <div className="pt-4 border-t border-neutral-800 text-[11px] font-mono text-neutral-500 flex items-center justify-between">
                             <span>Lumisphere Engineering Docs</span>
-                            <span>Click any book to switch view</span>
+                            <span>Select a book to view its chapters</span>
                         </div>
                     </div>
                 </motion.div>

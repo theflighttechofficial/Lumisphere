@@ -16,10 +16,10 @@ import { AudioEngine } from "../../utils/AudioEngine";
 const loginSchema = z.object({
     viewerName: z
         .string()
-        .min(1, { message: "Add your name, or continue as guest below" }),
+        .min(1, { message: "Please enter your name, or continue as a guest below." }),
     college: z
         .string()
-        .min(1, { message: "Add your company or college" }),
+        .min(1, { message: "Please enter your company or college." }),
 });
 
 const childVariants = {
@@ -37,7 +37,7 @@ const childVariants = {
 };
 
 export default function LoginCard() {
-    const { isLightOn, setIsLoggedIn, setLoginTriggerTime, setViewerName, setCollege } = useLight();
+    const { isLightOn, enterPortfolio, setLoginTriggerTime, setViewerName, setCollege } = useLight();
     const { x, y } = useMousePosition();
 
     const [isLoading, setIsLoading] = useState(false);
@@ -64,7 +64,7 @@ export default function LoginCard() {
         setTimeout(() => setShake(false), 500);
     };
 
-    const enterPortfolio = (data) => {
+    const submitEntry = (data) => {
         if (isLoading) return;
         setIsLoading(true);
         AudioEngine.playUISelect();
@@ -78,16 +78,14 @@ export default function LoginCard() {
         setViewerName?.(data.viewerName.trim());
         setCollege?.(data.college.trim());
 
+        // Hands over to the showreel (first visit this session) or opens the portfolio directly.
         setTimeout(() => {
             setIsLoading(false);
-            setIsLoggedIn(true);
-            setTimeout(() => {
-                AudioEngine.playDroneScan();
-            }, 150);
+            enterPortfolio();
         }, data.viewerName ? 900 : 150);
     };
 
-    const onSubmit = (data) => enterPortfolio(data);
+    const onSubmit = (data) => submitEntry(data);
 
     const onInvalidSubmit = () => {
         triggerShake();
@@ -155,7 +153,7 @@ export default function LoginCard() {
                 <motion.div variants={childVariants} className="flex justify-start pl-1 sm:pl-2 mb-3">
                     <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/90 shadow-sm">
                         <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping shadow-[0_0_8px_#ef4444]" />
-                        <span className="text-[8.5px] sm:text-[9.5px] font-black tracking-[0.2em] text-red-400 uppercase">SECURE PORTAL</span>
+                        <span className="text-[8.5px] sm:text-[9.5px] font-black tracking-[0.2em] text-red-400 uppercase">VISITOR SIGN-IN</span>
                     </div>
                 </motion.div>
 
@@ -167,7 +165,7 @@ export default function LoginCard() {
                     }}
                     className="text-2xl sm:text-3xl md:text-[34px] font-black tracking-tight text-red-500 drop-shadow-[0_0_12px_rgba(239,68,68,0.7)] pl-1 sm:pl-2"
                 >
-                    Identify Yourself
+                    Welcome
                 </motion.h1>
 
                 {/* Pitch Black Card - Red Subtitle Text Only */}
@@ -178,14 +176,14 @@ export default function LoginCard() {
                     }}
                     className="mt-2 mb-6 sm:mb-9 text-xs sm:text-sm text-red-400 font-bold tracking-wide pl-1 sm:pl-2"
                 >
-                    Tell me who's visiting — or skip straight in.
+                    Please introduce yourself, or continue as a guest.
                 </motion.p>
 
                 <form onSubmit={handleSubmit(onSubmit, onInvalidSubmit)} className="space-y-6">
                     <motion.div variants={childVariants}>
                         <PremiumInput
                             icon={User}
-                            label="Viewer Name"
+                            label="Full Name"
                             type="text"
                             error={errors.viewerName}
                             {...register("viewerName")}
@@ -213,11 +211,11 @@ export default function LoginCard() {
                 <motion.div variants={childVariants} className="mt-5 text-center">
                     <button
                         type="button"
-                        onClick={() => enterPortfolio({ viewerName: "", college: "" })}
+                        onClick={() => submitEntry({ viewerName: "", college: "" })}
                         disabled={isLoading}
                         className="text-[13px] font-semibold text-zinc-400 hover:text-red-300 underline-offset-4 hover:underline disabled:opacity-50"
                     >
-                        Just browsing? Continue as guest →
+                        Continue as a guest →
                     </button>
                 </motion.div>
             </div>

@@ -1,11 +1,58 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useCallback, useContext, useRef, useState, useEffect } from "react";
 import { AudioEngine } from "../utils/AudioEngine";
 
 const LightContext = createContext();
 
+const SHOWREEL_KEY = "lumisphere_intro_seen";
+
+// The showreel plays once per browser session, after the visitor signs in. "?skipintro" turns it off.
+const showreelAlreadySeen = () => {
+    try {
+        return sessionStorage.getItem(SHOWREEL_KEY) === "1" || new URLSearchParams(window.location.search).has("skipintro");
+    } catch {
+        return false;
+    }
+};
+
 export function LightProvider({ children }) {
     const [isLightOn, setIsLightOn] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [isShowreelOpen, setIsShowreelOpen] = useState(false);
+
+    // Lets the delayed sign-in handler see whether the portfolio was already opened in the meantime
+    // (for example through the recruiter shortcut), so the showreel never plays over the portfolio.
+    const isLoggedInRef = useRef(false);
+    useEffect(() => {
+        isLoggedInRef.current = isLoggedIn;
+    }, [isLoggedIn]);
+
+    const openPortfolio = useCallback(() => {
+        setIsLoggedIn(true);
+        setTimeout(() => AudioEngine.playDroneScan(), 150);
+    }, []);
+
+    // Standard entry (lamp, then the sign-in card): play the showreel first if it has not been seen yet.
+    const enterPortfolio = useCallback(() => {
+        if (isLoggedInRef.current) return;
+        if (showreelAlreadySeen()) openPortfolio();
+        else setIsShowreelOpen(true);
+    }, [openPortfolio]);
+
+    const finishShowreel = useCallback(() => {
+        try {
+            sessionStorage.setItem(SHOWREEL_KEY, "1");
+        } catch {
+            /* storage blocked: the showreel will simply play again next time */
+        }
+        setIsShowreelOpen(false);
+        openPortfolio();
+    }, [openPortfolio]);
+
+    // Recruiter entry: skip the lamp, the sign-in card and the showreel, and open the portfolio directly.
+    const enterAsRecruiter = useCallback(() => {
+        setIsLightOn(true);
+        openPortfolio();
+    }, [openPortfolio]);
     const [isMuted, setIsMuted] = useState(() => {
         const stored = localStorage.getItem("lumisphere_muted");
         const initialMute = stored ? stored === "true" : false;
@@ -151,6 +198,10 @@ export function LightProvider({ children }) {
                 toggleMute,
                 isLoggedIn,
                 setIsLoggedIn,
+                isShowreelOpen,
+                enterPortfolio,
+                finishShowreel,
+                enterAsRecruiter,
                 isInputFocused,
                 setIsInputFocused,
                 loginTriggerTime,

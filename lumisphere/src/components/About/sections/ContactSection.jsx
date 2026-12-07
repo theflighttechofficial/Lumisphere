@@ -26,7 +26,7 @@ export default function ContactSection({ viewerName, college, onToast }) {
     // No backend: compose the note in the visitor's own mail client.
     const send = (e) => {
         e.preventDefault();
-        const subject = `Hello from ${form.name || "your portfolio"}${form.org ? ` (${form.org})` : ""}`;
+        const subject = `Message from ${form.name || "a portfolio visitor"}${form.org ? ` (${form.org})` : ""}`;
         window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(form.message)}`;
     };
 
@@ -34,7 +34,7 @@ export default function ContactSection({ viewerName, college, onToast }) {
 
     return (
         <motion.div {...sectionMotion}>
-            <SectionHeading eyebrow="Contact" title="Let's build something" description={`${profile.availability}. I usually reply within a day.`} />
+            <SectionHeading eyebrow="Contact" title="Get in touch" description={`${profile.availability}. I usually reply within a day.`} />
 
             <div className="grid lg:grid-cols-5 gap-4">
                 <div className="lg:col-span-2 space-y-3">
@@ -67,7 +67,7 @@ export default function ContactSection({ viewerName, college, onToast }) {
                 </div>
 
                 <Card as="form" onSubmit={send} className="lg:col-span-3 p-5 sm:p-6 space-y-3.5">
-                    <h3 className="text-[15px] font-semibold text-white">Send a quick note</h3>
+                    <h3 className="text-[15px] font-semibold text-white">Send a message</h3>
                     <div className="grid sm:grid-cols-2 gap-3">
                         <label className="block">
                             <span className="text-[13px] text-zinc-400">Your name</span>
@@ -84,13 +84,13 @@ export default function ContactSection({ viewerName, college, onToast }) {
                             required
                             rows={6}
                             className={`${field} mt-1 resize-y min-h-[140px]`}
-                            placeholder="A role, a project, feedback on my work…"
+                            placeholder="Please share details of a role, a project or feedback on my work…"
                             value={form.message}
                             onChange={(e) => setForm({ ...form, message: e.target.value })}
                         />
                     </label>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <p className="text-[12px] text-zinc-500">Opens your email app with the note filled in.</p>
+                        <p className="text-[12px] text-zinc-500">This opens your email client with the message pre-filled.</p>
                         <button type="submit" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-zinc-950 text-sm font-semibold hover:brightness-110">
                             <Send size={15} /> Send
                         </button>

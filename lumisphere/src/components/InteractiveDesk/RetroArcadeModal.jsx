@@ -235,7 +235,7 @@ export default function RetroArcadeModal({ isOpen, onClose }) {
                             </div>
                             <div>
                                 <h3 className="font-mono text-sm font-bold text-pink-300">
-                                    CYBERPUNK RETRO ARCADE
+                                    RETRO ARCADE
                                 </h3>
                                 <p className="text-[11px] font-mono text-neutral-400">
                                     8-Bit Brick Breaker Mini-Game
@@ -246,7 +246,7 @@ export default function RetroArcadeModal({ isOpen, onClose }) {
                         <div className="flex items-center gap-4">
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
                                 <Trophy className="w-4 h-4" />
-                                <span>HI-SCORE: {highScore}</span>
+                                <span>HIGH SCORE: {highScore}</span>
                             </div>
 
                             <button
@@ -271,16 +271,16 @@ export default function RetroArcadeModal({ isOpen, onClose }) {
                             <div className="absolute inset-0 bg-black/80 backdrop-blur flex flex-col items-center justify-center p-6 text-center font-mono">
                                 <Sparkles className="w-12 h-12 text-pink-400 animate-spin mb-4" />
                                 <h3 className="text-xl font-bold text-pink-300 mb-2">
-                                    SECRET RETRO ARCADE UNLOCKED
+                                    HIDDEN RETRO ARCADE UNLOCKED
                                 </h3>
                                 <p className="text-xs text-neutral-400 mb-6 max-w-sm">
-                                    Move your mouse left & right to control the paddle and break all cyber bricks!
+                                    Move your mouse left and right to control the paddle and clear all of the bricks.
                                 </p>
                                 <button
                                     onClick={startGame}
                                     className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-mono font-bold text-sm rounded-xl shadow-lg shadow-pink-500/30 transition transform hover:scale-105"
                                 >
-                                    Insert Token & Play
+                                    Start Game
                                 </button>
                             </div>
                         )}

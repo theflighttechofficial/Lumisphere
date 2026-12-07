@@ -12,7 +12,7 @@ const dot = {
 export default function JourneySection() {
     return (
         <motion.div {...sectionMotion}>
-            <SectionHeading eyebrow="Journey" title="How I got here, and where I'm going" description={`${goals.shortTerm} Long term: ${goals.longTerm}`} />
+            <SectionHeading eyebrow="Journey" title="Milestones and future plans" description={`Short term: ${goals.shortTerm} Long term: ${goals.longTerm}`} />
             <MotionList className="relative pl-7">
                 <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-amber-400/70 via-emerald-400/40 to-white/5" />
                 {journey.map((step) => (

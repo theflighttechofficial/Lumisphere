@@ -32,7 +32,7 @@ const esc = (s = "") =>
 const sameAs = socials.map((s) => s.url);
 
 const title = `Varun Vaibhav (S. Varun Vaibhav) — ${profile.role}, Chennai`;
-const description = `Varun Vaibhav is an AI & data analytics engineer and B.Tech CSE student at SRIHER, Chennai. Data Analyst Intern at L&T Construction, SIH 2026 team lead, IBM Z Datathon 2026. Projects, experience, skills and contact.`;
+const description = `Varun Vaibhav is an AI and data analytics engineer and a B.Tech CSE student at SRIHER, Chennai. Varun was a Data Analyst Intern at L&T Construction, led a team at SIH 2026 and took part in the IBM Z Datathon 2026. This page covers projects, experience, skills and contact details.`;
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -65,12 +65,12 @@ const jsonLd = {
     ],
 };
 
-const statusLabel = { production: "In production", live: "Live", research: "Research", hackathon: "Hackathon", building: "Building", archived: "Archived" };
+const statusLabel = { production: "In production", live: "Live", research: "Research", hackathon: "Hackathon", building: "In development", archived: "Completed" };
 
 const projectLinks = (links = {}) => {
     const out = [];
     if (links.live) out.push(`<a href="${esc(links.live)}" rel="noopener">Live site</a>`);
-    if (links.repo) out.push(`<a href="${esc(links.repo)}" rel="noopener">Source</a>`);
+    if (links.repo) out.push(`<a href="${esc(links.repo)}" rel="noopener">Source code</a>`);
     if (links.video) out.push(`<a href="${esc(links.video)}" rel="noopener">Video</a>`);
     if (links.extra) out.push(`<a href="${esc(links.extra.url)}" rel="noopener">${esc(links.extra.label)}</a>`);
     return out.length ? `<p class="links">${out.join(" · ")}</p>` : "";
@@ -214,7 +214,7 @@ ${skillGroups.map((g) => `<p><strong>${esc(g.label)}:</strong> ${esc(g.items.joi
 </section>
 </main>
 
-<footer>© ${new Date().getFullYear()} ${esc(profile.name)} · <a href="/">Interactive portfolio</a> · Updated ${today}</footer>
+<footer>© ${new Date().getFullYear()} ${esc(profile.name)} · <a href="/">Interactive portfolio</a> · Last updated ${today}</footer>
 </div>
 </body>
 </html>

@@ -100,7 +100,7 @@ export default function EnvironmentControlPanel() {
                     <span className="text-zinc-500">•</span>
                     <span className="px-1.5 py-0.5 rounded text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-1 font-bold">
                         <Sparkles className="w-2.5 h-2.5 animate-spin" />
-                        <span>LIVING SKY</span>
+                        <span>DYNAMIC SKY</span>
                     </span>
                 </div>
 
@@ -160,7 +160,7 @@ export default function EnvironmentControlPanel() {
                             setWeather(weather === "snow" ? "clear" : "snow");
                         }}
                         onMouseEnter={() => AudioEngine.playUIHover()}
-                        title="Snow & Ice Frost"
+                        title="Snow & Frost"
                         className={`p-1.5 rounded-lg transition-all cursor-pointer ${weather === "snow" ? "bg-sky-400/30 border border-sky-400/60 text-sky-200 shadow-[0_0_10px_rgba(56,189,248,0.4)]" : "text-zinc-400 hover:text-white hover:bg-white/10"}`}
                     >
                         <Snowflake className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ export default function EnvironmentControlPanel() {
                             enableAutoTime();
                         }}
                         onMouseEnter={() => AudioEngine.playUIHover()}
-                        title="Auto Clock Sync"
+                        title="Sync with Local Time"
                         className={`p-1.5 rounded-lg transition-all cursor-pointer ${isAutoTime ? "bg-cyan-500/30 border border-cyan-500/60 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.4)]" : "text-zinc-400 hover:text-white hover:bg-white/10"}`}
                     >
                         <Clock className="w-3.5 h-3.5" />
@@ -220,7 +220,7 @@ export default function EnvironmentControlPanel() {
                                 <Sparkles className="w-4 h-4 text-violet-400 animate-pulse" />
                                 <div>
                                     <h3 className="text-xs font-semibold tracking-wider uppercase font-mono text-white">
-                                        ENV CONTROL SUITE
+                                        ENVIRONMENT CONTROLS
                                     </h3>
                                     <span className="text-[10px] font-mono text-zinc-400">
                                         {currentTimeStr} • DRAGGABLE WIDGET
@@ -279,7 +279,7 @@ export default function EnvironmentControlPanel() {
                         {/* Weather Grid */}
                         <div className="mb-3.5">
                             <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
-                                Weather Dynamics
+                                Weather Conditions
                             </label>
                             <div className="grid grid-cols-3 gap-1.5">
                                 <button
@@ -322,7 +322,7 @@ export default function EnvironmentControlPanel() {
                             <div className="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 text-[11px] text-zinc-300 font-mono">
                                     {isMuted ? <VolumeX className="w-3.5 h-3.5 text-zinc-500" /> : <Volume2 className="w-3.5 h-3.5 text-violet-400" />}
-                                    <span>Weather FX Volume</span>
+                                    <span>Weather Volume</span>
                                 </div>
                                 <input
                                     type="range"

@@ -8,7 +8,7 @@ export default function ExperienceSection() {
     return (
         <motion.div {...sectionMotion} className="space-y-10">
             <div>
-                <SectionHeading eyebrow="Experience" title="Where I've shipped" description="Two internships, both ending with something in production." />
+                <SectionHeading eyebrow="Experience" title="Where I have worked" description="I have completed two internships, each of which ended with work in production." />
                 <MotionList className="relative space-y-4 sm:pl-6">
                     <div className="hidden sm:block absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-amber-400/60 via-white/10 to-transparent" />
                     {experience.map((job) => (
@@ -56,7 +56,7 @@ export default function ExperienceSection() {
                                         )}
                                         {job.link && (
                                             <a href={job.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold shrink-0">
-                                                View the site code <ExternalLink size={13} />
+                                                View source code <ExternalLink size={13} />
                                             </a>
                                         )}
                                     </div>

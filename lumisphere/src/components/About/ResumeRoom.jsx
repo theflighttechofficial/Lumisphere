@@ -34,7 +34,7 @@ const WALL_CERTIFICATES = certifications.map((c, i) => ({
     id: `cert-${i}`,
     title: c.title,
     issuer: c.issuer,
-    signatory: `${c.platform} verified`,
+    signatory: `Verified via ${c.platform}`,
     date: c.date,
     badgeColor: BADGE_COLORS[i % BADGE_COLORS.length],
     details: `${c.title}, issued by ${c.issuer} via ${c.platform} (${c.date}).`,
@@ -48,12 +48,12 @@ const BOOKS = [
     {
         title: "Designing Data-Intensive Applications",
         author: "Martin Kleppmann",
-        takeaway: "Mastered reliable, scalable, and maintainable data systems architectures, log-structured storage (LSM-trees), and distributed consensus."
+        takeaway: "Principles of reliable, scalable, and maintainable data system architectures, log-structured storage (LSM-trees), and distributed consensus."
     },
     {
         title: "Hands-On Machine Learning with Scikit-Learn",
         author: "Aurélien Géron",
-        takeaway: "Deep dive into end-to-end ML projects, ensemble learning (Random Forests, XGBoost), dimensionality reduction, and SHAP explainability."
+        takeaway: "In-depth coverage of end-to-end ML projects, ensemble learning (Random Forests, XGBoost), dimensionality reduction, and SHAP explainability."
     },
     {
         title: "Python Data Science Handbook",
@@ -70,7 +70,7 @@ const BOOKS = [
 // Career & Education Timeline
 const TIMELINE = journey
     .filter((j) => j.status !== "now")
-    .map((j) => ({ year: j.date, title: j.title, subtitle: j.status === "next" ? "Planned" : "Done", desc: j.detail }));
+    .map((j) => ({ year: j.date, title: j.title, subtitle: j.status === "next" ? "Planned" : "Completed", desc: j.detail }));
 
 export default function ResumeRoom() {
     const [selectedCert, setSelectedCert] = useState(null);
@@ -95,11 +95,11 @@ export default function ResumeRoom() {
                     </div>
                     <div>
                         <h2 className="text-base font-bold text-amber-300 uppercase tracking-widest flex items-center gap-2">
-                            <span>VIRTUAL RESUME ROOM & EXHIBITION CHAMBER</span>
+                            <span>Résumé Gallery</span>
                             <Sparkles className="w-4 h-4 text-amber-400" />
                         </h2>
                         <p className="text-xs text-neutral-400">
-                            Interactive 3D Virtual Gallery • Wall Certificates, Trophies, Bookshelf & Download Station
+                            Certificates, awards, reading notes, the career timeline and résumé downloads in one view.
                         </p>
                     </div>
                 </div>
@@ -107,11 +107,11 @@ export default function ResumeRoom() {
                 {/* Filter Tabs */}
                 <div className="flex flex-wrap items-center gap-2">
                     {[
-                        { id: "all", label: "Full Gallery" },
-                        { id: "certs", label: "Wall Certificates" },
-                        { id: "trophies", label: "Trophy Cabinet" },
-                        { id: "timeline", label: "Timeline Wall" },
-                        { id: "books", label: "Bookshelf" },
+                        { id: "all", label: "All" },
+                        { id: "certs", label: "Certificates" },
+                        { id: "trophies", label: "Awards" },
+                        { id: "timeline", label: "Timeline" },
+                        { id: "books", label: "Reading" },
                     ].map((tab) => (
                         <button
                             key={tab.id}
@@ -138,7 +138,7 @@ export default function ResumeRoom() {
                     <div>
                         <h3 className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2 border-b border-neutral-800 pb-1">
                             <Award className="w-4 h-4" />
-                            <span>Framed Wall Certificates (Click to Zoom & Verify)</span>
+                            <span>Certificates (select one to view details)</span>
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             {WALL_CERTIFICATES.map((cert) => (
@@ -164,7 +164,7 @@ export default function ResumeRoom() {
                                         Issuer: {cert.issuer}
                                     </p>
                                     <p className="text-[9px] text-amber-400 mt-2 flex items-center gap-1 font-bold">
-                                        <span>Signed by {cert.signatory}</span>
+                                        <span>{cert.signatory}</span>
                                         <ExternalLink className="w-3 h-3" />
                                     </p>
                                 </motion.div>
@@ -178,7 +178,7 @@ export default function ResumeRoom() {
                     <div>
                         <h3 className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2 border-b border-neutral-800 pb-1">
                             <Trophy className="w-4 h-4" />
-                            <span>Glowing Trophy & Honors Cabinet</span>
+                            <span>Awards & Honours</span>
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {AWARDS.map((award, idx) => (
@@ -206,7 +206,7 @@ export default function ResumeRoom() {
                     <div>
                         <h3 className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2 border-b border-neutral-800 pb-1">
                             <BookOpen className="w-4 h-4" />
-                            <span>Interactive Technical Bookshelf (Click Spine to Read Notes)</span>
+                            <span>Technical Reading (select a book to view notes)</span>
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             {BOOKS.map((book, idx) => (
@@ -233,7 +233,7 @@ export default function ResumeRoom() {
                     <div>
                         <h3 className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2 border-b border-neutral-800 pb-1">
                             <Calendar className="w-4 h-4" />
-                            <span>Career & Education Timeline Wall (2024 — 2029)</span>
+                            <span>Career & Education Timeline (2024 — 2029)</span>
                         </h3>
                         <div className="relative pl-6 border-l-2 border-amber-500/40 space-y-6">
                             {TIMELINE.map((item, idx) => (
@@ -256,10 +256,10 @@ export default function ResumeRoom() {
                     <div>
                         <h3 className="text-sm font-bold text-amber-300 flex items-center gap-2 mb-1">
                             <Download className="w-4 h-4" />
-                            <span>RESUME DOWNLOAD & EXPORT STATION</span>
+                            <span>RÉSUMÉ DOWNLOAD & EXPORT</span>
                         </h3>
                         <p className="text-xs text-neutral-400">
-                            Download PDF, Print format, or copy raw executive CV markdown directly to clipboard.
+                            Print the résumé, save it as a PDF, or copy the plain-text version to the clipboard.
                         </p>
                     </div>
 
@@ -280,7 +280,7 @@ export default function ResumeRoom() {
                             className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs flex items-center gap-2 transition shadow-lg shadow-amber-500/20"
                         >
                             {copiedText ? <Check className="w-4 h-4 text-neutral-950" /> : <Copy className="w-4 h-4" />}
-                            <span>{copiedText ? "Copied to Clipboard!" : "Copy Full Executive CV"}</span>
+                            <span>{copiedText ? "Copied to clipboard" : "Copy plain-text résumé"}</span>
                         </button>
                     </div>
                 </div>
@@ -316,8 +316,8 @@ export default function ResumeRoom() {
                                 </div>
 
                                 <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 mb-4 space-y-2 text-xs">
-                                    <div><span className="text-amber-400 font-bold">Signatory:</span> {selectedCert.signatory}</div>
-                                    <div><span className="text-amber-400 font-bold">Date Issued:</span> {selectedCert.date}</div>
+                                    <div><span className="text-amber-400 font-bold">Status:</span> {selectedCert.signatory}</div>
+                                    <div><span className="text-amber-400 font-bold">Date issued:</span> {selectedCert.date}</div>
                                     <div className="pt-2 border-t border-neutral-800 text-neutral-300 font-sans leading-relaxed">
                                         {selectedCert.details}
                                     </div>
@@ -328,7 +328,7 @@ export default function ResumeRoom() {
                                         onClick={() => setSelectedCert(null)}
                                         className="px-5 py-2 bg-amber-500 text-neutral-950 font-bold text-xs rounded-xl hover:bg-amber-400 transition"
                                     >
-                                        Close Inspector
+                                        Close
                                     </button>
                                 </div>
                             </motion.div>
@@ -365,7 +365,7 @@ export default function ResumeRoom() {
                                 </div>
 
                                 <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 text-xs font-sans text-neutral-300 leading-relaxed mb-4">
-                                    <span className="text-amber-400 font-bold font-mono block mb-1">Key Takeaways & Notes:</span>
+                                    <span className="text-amber-400 font-bold font-mono block mb-1">Key takeaways:</span>
                                     "{selectedBook.takeaway}"
                                 </div>
 
@@ -374,7 +374,7 @@ export default function ResumeRoom() {
                                         onClick={() => setSelectedBook(null)}
                                         className="px-5 py-2 bg-amber-500 text-neutral-950 font-bold text-xs rounded-xl hover:bg-amber-400 transition"
                                     >
-                                        Close Book
+                                        Close
                                     </button>
                                 </div>
                             </motion.div>

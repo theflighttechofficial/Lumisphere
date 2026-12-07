@@ -219,7 +219,7 @@ export default function AskMe({ messages, setMessages, onClose, onOpenProject, o
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         aria-label="Ask a question about Varun"
-                        placeholder={messages.length ? "Ask a follow-up…" : starterQuestions[hint]}
+                        placeholder={messages.length ? "Ask a follow-up question…" : starterQuestions[hint]}
                         className="flex-1 min-w-0 bg-transparent outline-none focus-visible:outline-none text-base sm:text-[14px] text-white placeholder-zinc-500"
                         autoComplete="off"
                     />
@@ -242,11 +242,11 @@ export default function AskMe({ messages, setMessages, onClose, onOpenProject, o
                     <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-zinc-900" />
                 </span>
                 <div className="min-w-0 flex-1">
-                    <h2 className="text-[16px] font-semibold text-white">Lumi AI · about {profile.shortName}</h2>
-                    <p className="text-[12.5px] text-zinc-400">Answers in Varun's own words, written by him. Runs offline.</p>
+                    <h2 className="text-[16px] font-semibold text-white">Lumi AI · About {profile.shortName}</h2>
+                    <p className="text-[12.5px] text-zinc-400">Every answer is written personally by Varun. The assistant works offline.</p>
                 </div>
                 {messages.length > 0 && (
-                    <button onClick={reset} aria-label="Start over" title="Start over" className="w-9 h-9 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10">
+                    <button onClick={reset} aria-label="Clear the conversation" title="Clear the conversation" className="w-9 h-9 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10">
                         <RotateCcw size={15} />
                     </button>
                 )}
@@ -255,9 +255,9 @@ export default function AskMe({ messages, setMessages, onClose, onOpenProject, o
             {messages.length === 0 ? (
                 <div className="py-2">
                     <p className="text-[15px] text-zinc-200 leading-relaxed">
-                        Hey 👋 Ask me anything about my work, internships, projects or plans — I'll answer the way I'd explain it in person.
+                        Hello. You can ask me about my work, internships, projects or plans, and I will answer as I would in person.
                     </p>
-                    <p className="mt-5 mb-2.5 text-[12px] font-mono uppercase tracking-wider text-zinc-500">Try one of these</p>
+                    <p className="mt-5 mb-2.5 text-[12px] font-mono uppercase tracking-wider text-zinc-500">Suggested questions</p>
                     <div className="grid sm:grid-cols-2 gap-2">
                         {starterQuestions.map((q) => (
                             <button

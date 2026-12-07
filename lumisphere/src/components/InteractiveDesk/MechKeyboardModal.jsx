@@ -135,7 +135,7 @@ export default function MechKeyboardModal({ isOpen, onClose }) {
                     {/* Typing Test Interactive Box */}
                     <div className="p-6">
                         <div className="mb-4 text-xs font-mono text-neutral-400">
-                            Type on your keyboard to hear the mechanical switch audio synthesis:
+                            Type on your keyboard to hear the synthesized mechanical switch sounds:
                         </div>
                         <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 font-mono text-sm leading-relaxed tracking-wide min-h-[90px]">
                             <span className="text-purple-300 font-semibold">{typedText}</span>

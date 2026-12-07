@@ -15,13 +15,13 @@ const COLOR_OPTIONS = [
 const INITIAL_NOTES = [
     {
         id: "1",
-        text: "⚡ Sprint Priorities:\n- Optimize WebGL Shader uniforms\n- Add Mechanical Keyboard soundboard",
+        text: "Sprint Priorities:\n- Optimize WebGL shader uniforms\n- Add mechanical keyboard soundboard",
         color: "yellow",
         completed: false,
     },
     {
         id: "2",
-        text: "☕ Coffee break & inspect hybrid RAG vector embeddings benchmark.",
+        text: "Review the hybrid RAG vector embeddings benchmark.",
         color: "cyan",
         completed: true,
     },
@@ -93,7 +93,7 @@ export default function StickyNotesApp({ isOpen, onClose }) {
                                     DESK STICKY NOTES
                                 </h3>
                                 <p className="text-[11px] font-mono text-neutral-400">
-                                    Personal Post-it Board • Synced to Local Storage
+                                    Personal Notes Board • Saved to Local Storage
                                 </p>
                             </div>
                         </div>

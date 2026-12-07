@@ -24,15 +24,15 @@ export default function SkillsSection() {
         <motion.div {...sectionMotion}>
             <SectionHeading
                 eyebrow="Skills"
-                title="The toolkit"
-                description="Highlighted skills are the ones I reach for first. Numbers show how many projects on this site use that tool."
+                title="Tools and technologies"
+                description="Highlighted skills are my primary tools. Each number shows how many projects on this site use that tool."
                 action={
                     <label className="relative flex items-center sm:w-56 shrink-0">
                         <Search size={15} className="absolute left-3 text-zinc-500 pointer-events-none" />
                         <input
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Find a skill…"
+                            placeholder="Search skills…"
                             aria-label="Search skills"
                             className="w-full pl-9 pr-3 py-2 rounded-xl bg-black/40 border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 outline-none focus:border-amber-400/60"
                         />

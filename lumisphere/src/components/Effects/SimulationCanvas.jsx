@@ -932,7 +932,7 @@ function SceneElements({ mouseRef }) {
 // --- Main Simulation Canvas Component ---
 export default function SimulationCanvas() {
     const mouseRef = useRef(new THREE.Vector2(0, 0));
-    const { isLoggedIn } = useLight();
+    const { isLoggedIn, isShowreelOpen } = useLight();
     const isMobile = useMobile(1024);
 
     useEffect(() => {
@@ -958,10 +958,11 @@ export default function SimulationCanvas() {
     return (
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
             {/* Phones render at ~1x pixel density without MSAA, and pause entirely while the
-                opaque portfolio sheet covers the scene — the old 3x-DPR loop starved the main thread. */}
+                opaque portfolio sheet covers the scene — the old 3x-DPR loop starved the main thread.
+                The scene also pauses while the full-screen showreel covers it, so the reel plays smoothly. */}
             <Canvas
                 dpr={isMobile ? [1, 1.25] : [1, 2]}
-                frameloop={isMobile && isLoggedIn ? "never" : "always"}
+                frameloop={(isMobile && isLoggedIn) || isShowreelOpen ? "never" : "always"}
                 gl={{
                     powerPreference: "high-performance",
                     antialias: !isMobile,
